@@ -1,10 +1,9 @@
 package h08;
 
+import h08.functions.MyDoubleFunction;
 import h08.nodes.Node;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
-
-import static org.tudalgo.algoutils.student.Student.crash;
 
 /**
  * Example usage of ChainNode
@@ -24,7 +23,7 @@ public final class MyChainedFunction {
      */
     @StudentImplementationRequired("H8.7.2")
     public static Node add2sqrt(Node q) {
-        // TODO H8.7.2
-        return crash("H8.7.2");
+        MyDoubleFunction addOne = (double value) -> value + 1;
+        return new h08.nodes.ChainNode(q, addOne, addOne, Math::sqrt);
     }
 }
