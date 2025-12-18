@@ -1,9 +1,6 @@
 package h08.implementations;
-
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
-
-import static org.tudalgo.algoutils.student.Student.crash;
 
 /**
  * Implementations of math operations using ordinary methods which can then be referenced
@@ -23,8 +20,7 @@ public final class Methods {
      */
     @StudentImplementationRequired("H8.2.2")
     public static double sqr(double x) {
-        // TODO H8.2.2
-        return crash("H8.2.2");
+        return x * x;
     }
 
     /**
@@ -36,8 +32,7 @@ public final class Methods {
      */
     @StudentImplementationRequired("H8.3.2")
     public static double sub(double x, double y) {
-        // TODO H8.3.2
-        return crash("H8.3.2");
+        return x - y;
     }
 
 
@@ -49,7 +44,10 @@ public final class Methods {
      */
     @StudentImplementationRequired("H8.4.2")
     public static double prod(double[] x) {
-        // TODO H8.4.2
-        return crash("H8.4.2");
+        double result = 1.0;
+        for (double value : x) {
+            result *= value;
+        }
+        return result;
     }
 }

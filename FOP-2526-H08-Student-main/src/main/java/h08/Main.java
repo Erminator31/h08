@@ -1,10 +1,14 @@
 package h08;
 
+import h08.functions.MyDoubleFunction;
+import h08.implementations.AnonymousClasses;
+import h08.implementations.Lambdas;
+import h08.implementations.Methods;
+import h08.implementations.Sqr;
+import h08.nodes.Node;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 import org.tudalgo.algoutils.student.test.StudentTestUtils;
-
-import static org.tudalgo.algoutils.student.Student.crash;
 
 /**
  * Main entry point in executing the program.
@@ -26,8 +30,22 @@ public class Main {
      */
     @StudentImplementationRequired("H8.8")
     public static void sanityChecks() {
-        // TODO H8.8 testing
-        crash("H8.8");
+        MyDoubleFunction methodFunction = Methods::sqr;
+        MyDoubleFunction classFunction = new Sqr();
+        MyDoubleFunction anonymousFunction = AnonymousClasses.sqr();
+        MyDoubleFunction lambdaFunction = Lambdas.sqr();
+
+        double input = 2.0;
+        testDoubleEquals(4.0, methodFunction.apply(input));
+        testDoubleEquals(4.0, classFunction.apply(input));
+        testDoubleEquals(4.0, anonymousFunction.apply(input));
+        testDoubleEquals(4.0, lambdaFunction.apply(input));
+
+        Node heronNode = Heron.heron(() -> 0.0, () -> 0.0, () -> 3.0, () -> 0.0, () -> 3.0, () -> 4.0);
+        testDoubleEquals(6.0, heronNode.evaluate());
+
+        Node chain = MyChainedFunction.add2sqrt(() -> 4.0);
+        testDoubleEquals(Math.sqrt(6.0), chain.evaluate());
     }
 
     /**
